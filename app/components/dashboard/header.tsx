@@ -11,6 +11,8 @@ const pathNameMap: Record<string, string> = {
   communities: "Komunitas",
   media: "Media & Artikel",
   "custom-domains": "Custom Domains",
+  marquee: "Marquee & Ucapan",
+  "twibbon-editor": "Editor Twibbon",
   settings: "Pengaturan",
   profile: "Profil Saya",
   create: "Tambah Baru",

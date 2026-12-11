@@ -1,6 +1,6 @@
 import type { Route } from "./+types/_site.media";
 import { useState, useMemo } from "react";
-import { Link } from "react-router";
+import { Link, data } from "react-router";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAllMediaPosts } from "@/lib/media";
 import { motion, type Variants } from "motion/react";
@@ -29,10 +29,21 @@ export const meta: Route.MetaFunction = () => [
   },
 ];
 
+export function headers({ loaderHeaders }: Route.HeadersArgs) {
+  return loaderHeaders;
+}
+
 export async function loader() {
   const supabase = createAdminClient();
   const posts = await getAllMediaPosts(supabase, { status: "published" });
-  return { posts };
+  return data(
+    { posts },
+    {
+      headers: {
+        "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+      },
+    }
+  );
 }
 
 const headerVariants: Variants = {
@@ -220,6 +231,7 @@ export default function MediaPage({ loaderData }: Route.ComponentProps) {
                 <img
                   src={featuredPost.image_url}
                   alt={featuredPost.title}
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
                 />
               ) : (
@@ -319,7 +331,7 @@ export default function MediaPage({ loaderData }: Route.ComponentProps) {
               <motion.div
                 key={post.id}
                 variants={cardVariants}
-                className="group flex flex-col justify-between rounded-2xl border border-border/50 bg-card/60 backdrop-blur-md p-5 editorial-shadow overflow-hidden hover:border-primary/20 transition-all duration-300"
+                className="group flex flex-col justify-between rounded-2xl border border-border/60 bg-card p-5 editorial-shadow overflow-hidden hover:border-primary/20 transition-all duration-300"
               >
                 <div className="space-y-4">
                   {/* Thumbnail Image */}
@@ -328,6 +340,8 @@ export default function MediaPage({ loaderData }: Route.ComponentProps) {
                       <img
                         src={post.image_url}
                         alt={post.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     ) : (

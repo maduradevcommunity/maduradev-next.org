@@ -1,5 +1,5 @@
 import type { Route } from "./+types/_site.community";
-import { useLoaderData } from "react-router";
+import { useLoaderData, data } from "react-router";
 import { motion } from "motion/react";
 import { createClient } from "@/lib/supabase/server";
 import { getAllCommunities, groupCommunitiesByRegion } from "@/lib/community";
@@ -21,10 +21,21 @@ export const meta = () => [
   { tagName: "link", rel: "canonical", href: "https://madura.dev/community" },
 ];
 
+export function headers({ loaderHeaders }: Route.HeadersArgs) {
+  return loaderHeaders;
+}
+
 export async function loader({ request }: Route.LoaderArgs) {
   const supabase = createClient(request);
   const communities = await getAllCommunities(supabase);
-  return { communities };
+  return data(
+    { communities },
+    {
+      headers: {
+        "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+      },
+    }
+  );
 }
 
 function InstagramIcon({ className, size }: { className?: string; size?: number }) {
@@ -161,6 +172,8 @@ export default function CommunityPage() {
                           <img
                             src={community.logo_url}
                             alt={community.name}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-contain"
                           />
                         ) : (

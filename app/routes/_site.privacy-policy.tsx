@@ -216,7 +216,7 @@ export default function PrivacyPolicyPage() {
             {/* 1. Pendahuluan */}
             <article
               id="pendahuluan"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -246,7 +246,7 @@ export default function PrivacyPolicyPage() {
             {/* 2. Data yang Dikumpulkan */}
             <article
               id="data-dikumpulkan"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -282,7 +282,7 @@ export default function PrivacyPolicyPage() {
             {/* 3. Penggunaan Data */}
             <article
               id="penggunaan-data"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -331,7 +331,7 @@ export default function PrivacyPolicyPage() {
             {/* 4. Twibbon & Generator Media */}
             <article
               id="twibbon-media"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -366,7 +366,7 @@ export default function PrivacyPolicyPage() {
             {/* 5. Keamanan & Penyimpanan */}
             <article
               id="keamanan-data"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -403,7 +403,7 @@ export default function PrivacyPolicyPage() {
             {/* 6. Pihak Ketiga */}
             <article
               id="pihak-ketiga"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -435,7 +435,7 @@ export default function PrivacyPolicyPage() {
             {/* 7. Hak Pengguna */}
             <article
               id="hak-pengguna"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -459,7 +459,7 @@ export default function PrivacyPolicyPage() {
             {/* 8. Cookies & Local Storage */}
             <article
               id="cookies-storage"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -482,7 +482,7 @@ export default function PrivacyPolicyPage() {
             {/* 9. Pembaruan Kebijakan */}
             <article
               id="perubahan-kebijakan"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">

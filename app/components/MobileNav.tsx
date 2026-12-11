@@ -20,25 +20,6 @@ export default function MobileNav() {
 
   return (
     <>
-      <svg className="pointer-events-none fixed -z-50 w-0 h-0 opacity-0" aria-hidden="true">
-        <filter id="liquid-glass">
-          <feTurbulence
-            type="turbulence"
-            baseFrequency="0.02"
-            numOctaves="3"
-            seed="2"
-            result="turb"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="turb"
-            scale="14"
-            xChannelSelector="R"
-            yChannelSelector="G"
-            />
-        </filter>
-      </svg>
-
       {/* Floating Liquid Glass Dock */}
       <nav className="fixed md:hidden bottom-3 inset-x-3 max-w-md mx-auto z-50 pointer-events-auto">
         <div className="relative">

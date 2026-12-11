@@ -42,12 +42,18 @@ export function calculateReadTime(content: string): string {
  * Map a raw database MediaPost row to the MediaPostDisplay format.
  * Parses the markdown content into HTML.
  */
-export function mapPostToDisplay(post: any): MediaPostDisplay {
-  let parsedContent = post.content || "";
-  try {
-    parsedContent = marked.parse(post.content || "") as string;
-  } catch (e) {
-    console.error("Failed to parse post markdown content:", e);
+export function mapPostToDisplay(
+  post: any,
+  parseContent = true
+): MediaPostDisplay {
+  let parsedContent = "";
+  if (parseContent) {
+    parsedContent = post.content || "";
+    try {
+      parsedContent = marked.parse(post.content || "") as string;
+    } catch (e) {
+      console.error("Failed to parse post markdown content:", e);
+    }
   }
 
   // Author information comes from nested profiles -> core_team relation
@@ -113,7 +119,7 @@ export async function getAllMediaPosts(
     return [];
   }
 
-  return (data || []).map(mapPostToDisplay);
+  return (data || []).map((post) => mapPostToDisplay(post, false));
 }
 
 /**

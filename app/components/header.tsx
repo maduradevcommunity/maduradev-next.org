@@ -24,7 +24,7 @@ export default function Navbar() {
   const pathname = useLocation().pathname;
 
   return (
-    <nav className="fixed top-0 w-full z-50 border-b border-border/30 bg-background/75 backdrop-blur-2xl backdrop-saturate-180 transition-colors">
+    <nav className="w-full border-b border-border/30 bg-background/75 backdrop-blur-2xl backdrop-saturate-180 transition-colors">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <div className="flex items-center gap-8">
           <Link to="/" className="text-2xl font-black tracking-tighter text-primary select-none active:scale-[0.98] transition-transform">

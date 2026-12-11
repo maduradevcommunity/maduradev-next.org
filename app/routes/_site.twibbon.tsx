@@ -92,14 +92,17 @@ export async function loader() {
 
   let hasCustomTemplate = false;
   try {
-    const res = await fetch(publicUrl, { method: "HEAD" });
+    const res = await fetch(publicUrl, {
+      method: "HEAD",
+      signal: AbortSignal.timeout(2500),
+    });
     if (res.ok) hasCustomTemplate = true;
   } catch {
     hasCustomTemplate = false;
   }
 
   return {
-    initialCustomTemplateUrl: hasCustomTemplate ? `${publicUrl}?t=${Date.now()}` : null,
+    initialCustomTemplateUrl: hasCustomTemplate ? publicUrl : null,
   };
 }
 

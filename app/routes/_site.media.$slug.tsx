@@ -1,5 +1,5 @@
 import type { Route } from "./+types/_site.media.$slug";
-import { Link, useLoaderData } from "react-router";
+import { Link, useLoaderData, data } from "react-router";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getMediaPostBySlug, getAllMediaPosts } from "@/lib/media";
 import { MarkdownRenderer } from "@/components/shared/markdown-renderer";
@@ -45,22 +45,34 @@ export const meta: Route.MetaFunction = ({ data }) => {
   ];
 };
 
+export function headers({ loaderHeaders }: Route.HeadersArgs) {
+  return loaderHeaders;
+}
+
 export async function loader({ params }: Route.LoaderArgs) {
   const supabase = createAdminClient();
-  const post = await getMediaPostBySlug(supabase, params.slug);
+  const [post, allPosts] = await Promise.all([
+    getMediaPostBySlug(supabase, params.slug),
+    getAllMediaPosts(supabase, {
+      status: "published",
+      limit: 4,
+    }),
+  ]);
 
   if (!post) {
     throw new Response("Post not found", { status: 404 });
   }
 
-  // Fetch recent posts for recommendations (excluding current)
-  const allPosts = await getAllMediaPosts(supabase, {
-    status: "published",
-    limit: 4,
-  });
   const recommendations = allPosts.filter((p) => p.id !== post.id).slice(0, 3);
 
-  return { post, recommendations };
+  return data(
+    { post, recommendations },
+    {
+      headers: {
+        "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+      },
+    }
+  );
 }
 
 export default function MediaDetailPage() {

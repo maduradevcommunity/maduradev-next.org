@@ -214,7 +214,7 @@ export default function TermsOfServicePage() {
             {/* 1. Penerimaan */}
             <article
               id="penerimaan"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -242,7 +242,7 @@ export default function TermsOfServicePage() {
             {/* 2. Kode Etik */}
             <article
               id="kode-etik"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -280,7 +280,7 @@ export default function TermsOfServicePage() {
             {/* 3. Akun Pengurus & Independensi Komunitas */}
             <article
               id="akun-pengurus"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -315,7 +315,7 @@ export default function TermsOfServicePage() {
             {/* 4. Tiket & Acara */}
             <article
               id="tiket-acara"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -349,7 +349,7 @@ export default function TermsOfServicePage() {
             {/* 5. Twibbon & Generator */}
             <article
               id="twibbon-generator"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -373,7 +373,7 @@ export default function TermsOfServicePage() {
             {/* 6. Hak Cipta & Lisensi */}
             <article
               id="hak-cipta"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -401,7 +401,7 @@ export default function TermsOfServicePage() {
             {/* 7. Disclaimer */}
             <article
               id="disclaimer"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -430,7 +430,7 @@ export default function TermsOfServicePage() {
             {/* 8. Pemutusan Akses */}
             <article
               id="pemutusan-akses"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
@@ -450,7 +450,7 @@ export default function TermsOfServicePage() {
             {/* 9. Perubahan Ketentuan */}
             <article
               id="perubahan-syarat"
-              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/70 dark:bg-card/40 border border-border/70 backdrop-blur-md space-y-4"
+              className="scroll-mt-28 p-6 md:p-8 rounded-3xl bg-card/90 dark:bg-card/60 border border-border/70 space-y-4"
             >
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">

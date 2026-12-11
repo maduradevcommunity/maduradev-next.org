@@ -1,5 +1,5 @@
 import type { Route } from "./+types/_site._index";
-import { useLoaderData } from "react-router";
+import { useLoaderData, data } from "react-router";
 import { createClient } from "@/lib/supabase/server";
 import { getAllCommunities } from "@/lib/community";
 import Hero from "@/components/hero";
@@ -32,10 +32,21 @@ export const meta: Route.MetaFunction = () => [
   { tagName: "link", rel: "canonical", href: "https://madura.dev" },
 ];
 
+export function headers({ loaderHeaders }: Route.HeadersArgs) {
+  return loaderHeaders;
+}
+
 export async function loader({ request }: Route.LoaderArgs) {
   const supabase = createClient(request);
   const communities = await getAllCommunities(supabase);
-  return { communities };
+  return data(
+    { communities },
+    {
+      headers: {
+        "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+      },
+    }
+  );
 }
 
 export default function Home() {

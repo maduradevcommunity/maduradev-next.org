@@ -1,4 +1,5 @@
 import type { Route } from "./+types/_site.teams.$slug";
+import { data } from "react-router";
 import TeamDetailClient from "@/components/teams/TeamDetailClient";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getPlaceholderAvatarUrl } from "@/lib/placeholder";
@@ -39,6 +40,10 @@ function nameToSlug(name: string): string {
     .trim();
 }
 
+export function headers({ loaderHeaders }: Route.HeadersArgs) {
+  return loaderHeaders;
+}
+
 export async function loader({ params }: Route.LoaderArgs) {
   const adminClient = createAdminClient();
   const slug = params.slug;
@@ -68,21 +73,28 @@ export async function loader({ params }: Route.LoaderArgs) {
     ? { name: members[currentIndex + 1].name, slug: nameToSlug(members[currentIndex + 1].name) }
     : null;
 
-  return {
-    member: {
-      id: member.id,
-      name: member.name,
-      position: member.position,
-      description: member.description,
-      avatar_url: member.avatar_url || getPlaceholderAvatarUrl(member.name),
-      linkedin: member.linkedin || "",
-      github: member.github || "",
-      instagram: member.instagram || "",
-      portfolio: member.portfolio || "",
+  return data(
+    {
+      member: {
+        id: member.id,
+        name: member.name,
+        position: member.position,
+        description: member.description,
+        avatar_url: member.avatar_url || getPlaceholderAvatarUrl(member.name),
+        linkedin: member.linkedin || "",
+        github: member.github || "",
+        instagram: member.instagram || "",
+        portfolio: member.portfolio || "",
+      },
+      prevMember,
+      nextMember,
     },
-    prevMember,
-    nextMember,
-  };
+    {
+      headers: {
+        "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+      },
+    }
+  );
 }
 
 export default function TeamDetailPage({ loaderData, params }: Route.ComponentProps) {

@@ -67,12 +67,16 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
   if (event.type === "internal" && event.rsvp_enabled) {
     const adminClient = createAdminClient();
 
-    // Fetch registrations to count active seats (ignoring expired pending payments)
-    const { data: regList, error: regListError } = await adminClient
-      .from("event_registrations")
-      .select("status, registered_at")
-      .eq("event_id", event.id);
+    // Run seat count and auth check in parallel
+    const [regListResult, authResult] = await Promise.all([
+      adminClient
+        .from("event_registrations")
+        .select("status, registered_at")
+        .eq("event_id", event.id),
+      supabase.auth.getUser(),
+    ]);
 
+    const { data: regList, error: regListError } = regListResult;
     if (!regListError && regList) {
       const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
       registrationCount = regList.filter((reg) =>
@@ -81,8 +85,7 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
       ).length;
     }
 
-    // Fetch logged in user and check if already registered
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = authResult;
     if (user) {
       loggedInUser = {
         email: user.email || "",

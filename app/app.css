@@ -176,6 +176,37 @@
   animation: float 3s ease-in-out infinite;
 }
 
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 32s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+}
+
 /* =========================================================
    Apple Design - Section 14: Reduced Motion & Accessibility
    ========================================================= */
@@ -190,7 +221,8 @@
     scroll-behavior: auto !important;
   }
 
-  .animate-float {
+  .animate-float,
+  .animate-marquee {
     animation: none !important;
   }
 }

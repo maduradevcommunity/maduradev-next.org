@@ -193,7 +193,7 @@ export default function ListEvent({ events }: ListEventProps) {
                 key={event.id}
                 variants={cardVariants}
                 whileHover={{ y: -5, transition: appleSprings.snappy }}
-                className="group flex flex-col justify-between rounded-3xl overflow-hidden border border-border/50 bg-card/60 backdrop-blur-md hover:border-primary/50 transition-colors duration-200 editorial-shadow"
+                className="group flex flex-col justify-between rounded-3xl overflow-hidden border border-border/60 bg-card hover:border-primary/50 transition-colors duration-200 editorial-shadow"
               >
                 {/* Image Section */}
                 <Link
@@ -210,6 +210,8 @@ export default function ListEvent({ events }: ListEventProps) {
                           : `/${event.image}`
                       }
                       alt={event.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                     />
                   ) : (

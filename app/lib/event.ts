@@ -112,7 +112,9 @@ export async function getAllEvents(
 ): Promise<EventDisplay[]> {
   const { data, error } = await supabase
     .from("events")
-    .select("*")
+    .select(
+      "id, title, slug, image_url, format, description_small, location, event_date, event_time, url, is_online, is_new, is_published, rsvp_enabled, max_attendees, type, price, created_at"
+    )
     .eq("is_published", true)
     .order("created_at", { ascending: false });
 
@@ -121,7 +123,7 @@ export async function getAllEvents(
     return [];
   }
 
-  return data.map(mapEventToDisplay);
+  return data.map((event) => mapEventToDisplay(event as Event, false));
 }
 
 /**
@@ -187,20 +189,26 @@ export function isEventNew(eventDate: string, eventTime?: string): boolean {
 /**
  * Map a database Event row to the EventDisplay format used by components.
  */
-export function mapEventToDisplay(event: Event): EventDisplay {
-  let parsedDescription = event.description || "";
+export function mapEventToDisplay(
+  event: Event,
+  parseMarkdown = true,
+): EventDisplay {
+  let parsedDescription = "";
   let parsedLocation = event.location || "";
 
-  try {
-    parsedDescription = marked.parse(event.description || "") as string;
-  } catch (e) {
-    console.error("Failed to parse description markdown:", e);
-  }
+  if (parseMarkdown) {
+    try {
+      parsedDescription = marked.parse(event.description || "") as string;
+    } catch (e) {
+      console.error("Failed to parse description markdown:", e);
+      parsedDescription = event.description || "";
+    }
 
-  try {
-    parsedLocation = marked.parse(event.location || "") as string;
-  } catch (e) {
-    console.error("Failed to parse location markdown:", e);
+    try {
+      parsedLocation = marked.parse(event.location || "") as string;
+    } catch (e) {
+      console.error("Failed to parse location markdown:", e);
+    }
   }
 
   return {

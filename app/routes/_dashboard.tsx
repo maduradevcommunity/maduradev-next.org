@@ -1,4 +1,4 @@
-import { redirect } from "react-router";
+import { redirect, type ShouldRevalidateFunctionArgs } from "react-router";
 import type { Route } from "./+types/_dashboard";
 import { Outlet } from "react-router";
 import { DashboardSidebar } from "@/components/dashboard/sidebar";
@@ -21,8 +21,12 @@ export const meta: Route.MetaFunction = () => [
   { title: "Dashboard - MaduraDev" },
 ];
 
-export function shouldRevalidate() {
-  return true;
+export function shouldRevalidate({
+  formAction,
+  defaultShouldRevalidate,
+}: ShouldRevalidateFunctionArgs) {
+  if (formAction) return true;
+  return defaultShouldRevalidate;
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -36,11 +40,14 @@ export async function loader({ request }: Route.LoaderArgs) {
   }
 
   const adminClient = createAdminClient();
-  const { data: profile } = await adminClient
-    .from("profiles")
-    .select("*")
-    .eq("id", user.id)
-    .single();
+  const [{ data: profile }, { data: teamMember }] = await Promise.all([
+    adminClient.from("profiles").select("*").eq("id", user.id).single(),
+    adminClient
+      .from("core_team")
+      .select("name, avatar_url, position, is_active, description")
+      .eq("user_id", user.id)
+      .maybeSingle(),
+  ]);
 
   if (!profile) {
     throw redirect("/login");
@@ -66,18 +73,13 @@ export async function loader({ request }: Route.LoaderArgs) {
       "/dashboard/custom-domains",
       "/dashboard/communities",
       "/dashboard/twibbon-editor",
+      "/dashboard/marquee",
     ].some((path) => pathname.startsWith(path));
 
     if (isStrictAdmin) {
       throw redirect("/dashboard");
     }
   }
-
-  const { data: teamMember } = await adminClient
-    .from("core_team")
-    .select("name, avatar_url, position, is_active, description")
-    .eq("user_id", user.id)
-    .maybeSingle();
 
   return { user, profile, teamMember };
 }

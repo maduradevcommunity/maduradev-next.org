@@ -14,6 +14,7 @@ import {
   ExternalLink,
   Loader2,
   Sparkles,
+  Megaphone,
 } from "lucide-react";
 import {
   Sidebar,
@@ -113,6 +114,7 @@ export function DashboardSidebar() {
             { title: "Media & Artikel", url: "/dashboard/media", icon: Newspaper },
             { title: "Komunitas", url: "/dashboard/communities", icon: MapPin },
             { title: "Editor Twibbon", url: "/dashboard/twibbon-editor", icon: Sparkles },
+            { title: "Marquee & Ucapan", url: "/dashboard/marquee", icon: Megaphone },
           ],
         },
         {

@@ -1,4 +1,5 @@
 import type { Route } from "./+types/_site.events";
+import { data } from "react-router";
 import { createClient } from "@/lib/supabase/server";
 import { getAllEvents } from "@/lib/event";
 import ListEvent from "@/components/event/list-event";
@@ -21,10 +22,21 @@ export const meta: Route.MetaFunction = () => [
   { tagName: "link", rel: "canonical", href: "https://madura.dev/events" },
 ];
 
+export function headers({ loaderHeaders }: Route.HeadersArgs) {
+  return loaderHeaders;
+}
+
 export async function loader({ request }: Route.LoaderArgs) {
   const supabase = createClient(request);
   const events = await getAllEvents(supabase);
-  return { events };
+  return data(
+    { events },
+    {
+      headers: {
+        "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+      },
+    }
+  );
 }
 
 const headerVariants: Variants = {

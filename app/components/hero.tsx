@@ -98,8 +98,12 @@ export default function HeroSection() {
         >
           <div className="aspect-square rounded-3xl overflow-hidden editorial-shadow bg-muted border border-border/50 relative group">
             <img
-              src="/bersama.png"
+              src="/bersama.webp"
               alt="Community Collaboration"
+              width={1000}
+              height={563}
+              fetchPriority="high"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
             />

@@ -1,4 +1,5 @@
 import type { Route } from "./+types/_site.teams";
+import { data } from "react-router";
 import TeamClient from "@/components/teams/TeamClient";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getPlaceholderAvatarUrl } from "@/lib/placeholder";
@@ -30,6 +31,10 @@ export const meta = () => [
   { tagName: "link", rel: "canonical", href: "https://madura.dev/teams" },
 ];
 
+export function headers({ loaderHeaders }: Route.HeadersArgs) {
+  return loaderHeaders;
+}
+
 export async function loader({ request }: Route.LoaderArgs) {
   const adminClient = createAdminClient();
 
@@ -57,7 +62,14 @@ export async function loader({ request }: Route.LoaderArgs) {
     portfolio: m.portfolio || "",
   }));
 
-  return { members: mappedMembers };
+  return data(
+    { members: mappedMembers },
+    {
+      headers: {
+        "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+      },
+    }
+  );
 }
 
 export default function TeamsPage({ loaderData }: Route.ComponentProps) {

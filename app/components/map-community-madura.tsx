@@ -3,7 +3,6 @@ import { motion } from "motion/react";
 import { Link } from "react-router";
 import { Map, Mail, ArrowRight } from "lucide-react";
 import type { Community } from "@/lib/supabase/types";
-import "leaflet/dist/leaflet.css";
 
 function InstagramIcon({
   className,
@@ -44,19 +43,48 @@ interface MapCommunityMaduraProps {
   maxLegend?: number;
 }
 
-// Leaflet map component - must be client-only (uses window)
+// Leaflet map component - client-only & lazy-loaded when near viewport
 function LeafletMap({ communities }: { communities: Community[] }) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<any>(null);
   const markersLayerRef = useRef<any>(null);
   const [L, setL] = useState<typeof import("leaflet") | null>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
 
-  // Load Leaflet once
+  // Trigger map load only when container approaches viewport
   useEffect(() => {
-    if (mapInstanceRef.current) return;
+    const el = mapContainerRef.current;
+    if (!el) return;
 
-    Promise.all([import("leaflet"), import("react-leaflet")]).then(
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Load Leaflet + CSS once visible (without unused react-leaflet)
+  useEffect(() => {
+    if (!shouldLoad || mapInstanceRef.current) return;
+
+    let cancelled = false;
+
+    Promise.all([import("leaflet"), import("leaflet/dist/leaflet.css")]).then(
       ([leaflet]) => {
+        if (cancelled || !mapContainerRef.current) return;
+
         // Fix default marker icon path issue
         delete (leaflet.Icon.Default.prototype as any)._getIconUrl;
         leaflet.Icon.Default.mergeOptions({
@@ -67,8 +95,6 @@ function LeafletMap({ communities }: { communities: Community[] }) {
           shadowUrl:
             "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
         });
-
-        if (!mapContainerRef.current) return;
 
         const map = leaflet.map(mapContainerRef.current, {
           center: MADURA_CENTER,
@@ -92,12 +118,13 @@ function LeafletMap({ communities }: { communities: Community[] }) {
     );
 
     return () => {
+      cancelled = true;
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
       }
     };
-  }, []);
+  }, [shouldLoad]);
 
   // Update markers when communities change
   useEffect(() => {
@@ -312,6 +339,8 @@ export default function MapCommunityMadura({
                               <img
                                 src={item.logo_url}
                                 alt={item.name}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-full object-contain"
                               />
                             ) : (
