@@ -256,14 +256,14 @@ export default function MapCommunityMadura({
   const hasMore = maxLegend ? communities.length > maxLegend : false;
 
   return (
-    <section className="w-full py-16 bg-background font-sans relative overflow-hidden">
+    <section className="w-full py-14 md:py-20 bg-background font-sans relative overflow-x-clip">
       {/* Background Ambient Glows */}
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-7xl">
-        <div className="mb-10 lg:mb-16 text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary rounded-full mb-6">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10 max-w-7xl">
+        <div className="mb-8 sm:mb-12 lg:mb-16 text-center max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary rounded-full mb-4 sm:mb-6">
             <span className="font-label text-[10px] font-bold uppercase tracking-widest">
               Community Directory
             </span>
@@ -272,26 +272,26 @@ export default function MapCommunityMadura({
               Madura Island
             </span>
           </div>
-          <h2 className="text-4xl md:text-6xl font-black text-foreground leading-[1] tracking-tighter mb-4 font-display">
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-foreground leading-[1.05] tracking-tighter mb-3 sm:mb-4 font-display">
             Satu Pulau, <br className="md:hidden" />
             <span className="text-primary italic">Banyak Komunitas.</span>
           </h2>
-          <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
+          <p className="text-foreground/75 dark:text-muted-foreground text-sm sm:text-base md:text-xl leading-relaxed">
             Peta direktori komunitas teknologi independen dan otonom yang tersebar di Pulau Madura.
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8 items-stretch">
+        <div className="flex flex-col lg:flex-row gap-5 sm:gap-6 lg:gap-8 items-stretch">
           {/* Main Map Area */}
-          <div className="flex-1 relative bg-muted/30 border-2 border-border/50 rounded-3xl overflow-hidden editorial-shadow flex flex-col">
-            <div className="relative w-full aspect-video min-h-[400px]">
+          <div className="flex-1 relative bg-muted/30 border-2 border-border/50 rounded-2xl sm:rounded-3xl overflow-hidden editorial-shadow flex flex-col">
+            <div className="relative w-full h-[300px] sm:h-[380px] lg:aspect-video lg:h-full lg:min-h-[420px]">
               <LeafletMap communities={communities} />
             </div>
           </div>
 
           {/* Legend Panel */}
           <motion.div
-            className="w-full lg:w-80 bg-muted/20 border-2 border-border/50 rounded-3xl p-6 editorial-shadow flex flex-col"
+            className="w-full lg:w-80 bg-muted/20 border-2 border-border/50 rounded-2xl sm:rounded-3xl p-5 sm:p-6 editorial-shadow flex flex-col"
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}

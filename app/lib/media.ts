@@ -1,6 +1,49 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { MediaPost } from "@/lib/supabase/types";
-import { marked } from "marked";
+import { Marked } from "marked";
+import hljs from "highlight.js";
+
+const LANG_ALIASES: Record<string, string> = {
+  tsx: "typescript",
+  jsx: "javascript",
+  ts: "typescript",
+  js: "javascript",
+  sh: "bash",
+  shell: "bash",
+  zsh: "bash",
+  yml: "yaml",
+  html: "xml",
+};
+
+const mediaMarked = new Marked({
+  gfm: true,
+  breaks: false,
+  renderer: {
+    code({ text, lang }) {
+      const rawLang = (lang || "").trim().toLowerCase();
+      const mappedLang = LANG_ALIASES[rawLang] || rawLang;
+      const displayLang = rawLang || "code";
+
+      let highlighted: string;
+      try {
+        if (mappedLang && hljs.getLanguage(mappedLang)) {
+          highlighted = hljs.highlight(text, { language: mappedLang }).value;
+        } else if (text.trim().length > 0) {
+          highlighted = hljs.highlightAuto(text).value;
+        } else {
+          highlighted = text;
+        }
+      } catch {
+        highlighted = text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      return `<pre><code class="hljs language-${displayLang}">${highlighted}</code></pre>\n`;
+    },
+  },
+});
 
 export interface MediaPostDisplay extends Omit<MediaPost, "content"> {
   content: string;
@@ -50,7 +93,7 @@ export function mapPostToDisplay(
   if (parseContent) {
     parsedContent = post.content || "";
     try {
-      parsedContent = marked.parse(post.content || "") as string;
+      parsedContent = mediaMarked.parse(post.content || "") as string;
     } catch (e) {
       console.error("Failed to parse post markdown content:", e);
     }

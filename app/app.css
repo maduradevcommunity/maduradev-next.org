@@ -207,6 +207,183 @@
   );
 }
 
+/* Responsive horizontally scrollable markdown tables */
+.markdown-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0;
+  border-radius: 1rem;
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--background));
+}
+
+.markdown-table-wrapper table {
+  width: 100%;
+  min-width: 540px;
+  margin: 0 !important;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.markdown-table-wrapper thead {
+  background-color: hsl(var(--muted) / 0.7);
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.markdown-table-wrapper th {
+  padding: 0.75rem 1rem !important;
+  text-align: left;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  white-space: nowrap;
+}
+
+.markdown-table-wrapper td {
+  padding: 0.75rem 1rem !important;
+  color: hsl(var(--foreground) / 0.9);
+  border-top: 1px solid hsl(var(--border) / 0.6);
+  vertical-align: top;
+}
+
+.markdown-table-wrapper tbody tr:hover {
+  background-color: hsl(var(--muted) / 0.35);
+}
+
+/* Clean Markdown Code Blocks (prevents inline-code styles from bleeding into <pre><code>) */
+.markdown-content :not(pre) > code {
+  background-color: hsl(var(--muted));
+  color: hsl(var(--foreground));
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  font-size: 0.85em;
+  font-weight: 600;
+  border: 1px solid hsl(var(--border) / 0.7);
+}
+
+.markdown-content .code-block-wrapper {
+  margin: 1.5rem 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgb(30 41 59 / 0.9);
+  background-color: #0b1120;
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.35);
+}
+
+.markdown-content .code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  background-color: #0f172a;
+  border-bottom: 1px solid rgb(30 41 59 / 0.9);
+}
+
+.markdown-content pre {
+  margin: 0 !important;
+  padding: 1rem 1.15rem !important;
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+@media (min-width: 640px) {
+  .markdown-content pre {
+    padding: 1.15rem 1.35rem !important;
+    font-size: 0.875rem;
+  }
+}
+
+.markdown-content pre code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-weight: 400 !important;
+  font-size: inherit !important;
+  white-space: pre;
+}
+
+/* GitHub Dark / Tokyo Night Syntax Highlighting for highlight.js */
+.markdown-content .hljs {
+  color: #e2e8f0;
+  background: transparent;
+}
+
+.markdown-content .hljs-comment,
+.markdown-content .hljs-quote {
+  color: #64748b;
+  font-style: italic;
+}
+
+.markdown-content .hljs-keyword,
+.markdown-content .hljs-selector-tag,
+.markdown-content .hljs-type,
+.markdown-content .hljs-operator {
+  color: #f472b6;
+}
+
+.markdown-content .hljs-string,
+.markdown-content .hljs-template-tag,
+.markdown-content .hljs-template-variable,
+.markdown-content .hljs-addition,
+.markdown-content .hljs-attribute {
+  color: #34d399;
+}
+
+.markdown-content .hljs-title,
+.markdown-content .hljs-title\.function_,
+.markdown-content .hljs-section,
+.markdown-content .hljs-function {
+  color: #60a5fa;
+}
+
+.markdown-content .hljs-title\.class_,
+.markdown-content .hljs-built_in,
+.markdown-content .hljs-class {
+  color: #fbbf24;
+}
+
+.markdown-content .hljs-number,
+.markdown-content .hljs-literal,
+.markdown-content .hljs-symbol,
+.markdown-content .hljs-bullet {
+  color: #fb923c;
+}
+
+.markdown-content .hljs-attr,
+.markdown-content .hljs-variable,
+.markdown-content .hljs-params,
+.markdown-content .hljs-property {
+  color: #38bdf8;
+}
+
+.markdown-content .hljs-tag,
+.markdown-content .hljs-name {
+  color: #7dd3fc;
+}
+
+.markdown-content .hljs-meta,
+.markdown-content .hljs-doctag {
+  color: #c084fc;
+}
+
+.markdown-content .hljs-deletion {
+  color: #f87171;
+  background-color: rgb(248 113 113 / 0.12);
+}
+
+.markdown-content .hljs-punctuation {
+  color: #94a3b8;
+}
+
 /* =========================================================
    Apple Design - Section 14: Reduced Motion & Accessibility
    ========================================================= */

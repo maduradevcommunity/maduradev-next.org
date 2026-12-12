@@ -56,15 +56,15 @@ const socialPlatforms = [
 
 export default function SocialConnect() {
   return (
-    <section className="py-24 bg-background overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-16 md:py-24 bg-background overflow-x-clip">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-14 gap-4 sm:gap-6">
           <div className="max-w-xl">
-            <h3 className="text-4xl font-black tracking-tight mb-4 font-display">
+            <h3 className="text-3xl sm:text-4xl font-black tracking-tight mb-3 font-display">
               Connect with the <span className="text-primary">Ecosystem.</span>
             </h3>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-sm sm:text-base text-foreground/75 dark:text-muted-foreground leading-relaxed">
               Pilih platform favoritmu untuk tetap update dengan jadwal event,
               lowongan kerja, dan diskusi santai kami.
             </p>
@@ -77,7 +77,7 @@ export default function SocialConnect() {
         </div>
 
         {/* Platform Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
           {socialPlatforms.map(
             ({
               icon: Icon,
@@ -92,29 +92,29 @@ export default function SocialConnect() {
             }) => (
               <motion.div
                 key={name}
-                whileHover={{ y: -10 }}
-                className={`bg-card p-8 rounded-3xl border border-border/50 group ${hoverBg} transition-all duration-300`}
+                whileHover={{ y: -6 }}
+                className={`bg-card p-6 sm:p-8 rounded-2xl sm:rounded-3xl border border-border/60 group ${hoverBg} transition-all duration-300 active:scale-[0.98]`}
               >
-                <div className="flex justify-between items-start mb-12">
+                <div className="flex justify-between items-center mb-6 sm:mb-10">
                   <div
-                    className={`w-12 h-12 ${iconBg} rounded-xl flex items-center justify-center group-hover:bg-background`}
+                    className={`w-11 h-11 sm:w-12 sm:h-12 ${iconBg} rounded-xl flex items-center justify-center group-hover:bg-background transition-colors`}
                   >
-                    <Icon className={`${iconColor} group-hover:${iconColor}`} />
+                    <Icon className={`${iconColor} w-5 h-5 sm:w-6 sm:h-6`} />
                   </div>
-                  <span className="font-label text-xs font-bold text-muted-foreground group-hover:text-background/70">
+                  <span className="font-label text-xs font-bold text-muted-foreground group-hover:text-background/80 px-2.5 py-1 rounded-full bg-muted/60 group-hover:bg-background/15">
                     {stat}
                   </span>
                 </div>
-                <h4 className="text-xl font-bold mb-2 group-hover:text-background">
+                <h4 className="text-lg sm:text-xl font-bold mb-1.5 sm:mb-2 group-hover:text-background font-display">
                   {name}
                 </h4>
-                <p className="text-sm text-muted-foreground group-hover:text-background/80 mb-6">
+                <p className="text-xs sm:text-sm text-foreground/75 dark:text-muted-foreground group-hover:text-background/85 mb-5 sm:mb-6 leading-relaxed">
                   {description}
                 </p>
                 <Link
                   to={href}
                   target="_blank"
-                  className="inline-flex items-center gap-2 font-bold text-primary group-hover:text-background transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-primary group-hover:text-background transition-colors"
                 >
                   {cta} <ArrowRight size={16} />
                 </Link>

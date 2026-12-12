@@ -519,7 +519,7 @@ export default function DetailEvent() {
   };
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-screen bg-background relative overflow-x-clip">
       {/* Schema.org Event JSON-LD for Google Search Console */}
       <script
         type="application/ld+json"
@@ -545,57 +545,57 @@ export default function DetailEvent() {
         initial="hidden"
         animate="visible"
         variants={containerVariants}
-        className="relative z-10 max-w-7xl mx-auto px-6 py-12 md:py-24"
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-28 md:pb-24"
       >
         {/* Back Button */}
-        <motion.div variants={itemVariants}>
+        <motion.div variants={itemVariants} className="mb-6 sm:mb-8">
           <Link
             to="/events"
-            className="inline-flex items-center gap-2 mb-8 text-muted-foreground hover:text-primary transition-colors group font-semibold text-sm"
+            className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-card hover:bg-muted border border-border/70 text-xs font-bold text-muted-foreground hover:text-foreground transition-all active:scale-[0.97]"
           >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
             <span>Kembali ke Events</span>
           </Link>
         </motion.div>
 
         {/* Title & Short Description */}
-        <motion.div variants={itemVariants} className="space-y-6 mb-12">
-          <div className="flex flex-wrap items-center gap-3">
+        <motion.div variants={itemVariants} className="space-y-4 sm:space-y-6 mb-8 sm:mb-12">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {isNew ? (
-              <span className="px-3.5 py-1.5 bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold uppercase tracking-widest rounded-full shadow-sm">
+              <span className="px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold uppercase tracking-widest rounded-full shadow-sm">
                 Upcoming Event
               </span>
             ) : (
-              <span className="px-3.5 py-1.5 bg-muted border border-border/50 text-muted-foreground text-[10px] font-bold uppercase tracking-widest rounded-full shadow-sm">
+              <span className="px-3 py-1 bg-muted border border-border/50 text-muted-foreground text-[10px] font-bold uppercase tracking-widest rounded-full shadow-sm">
                 Selesai
               </span>
             )}
-            <span className="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-full shadow-sm bg-secondary/15 border border-secondary/20 text-secondary-foreground">
+            <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full shadow-sm bg-secondary/15 border border-secondary/20 text-secondary-foreground">
               {event.online ? "Online" : "Offline"}
             </span>
-            <span className="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-full shadow-sm bg-accent/15 border border-accent/20 text-foreground capitalize">
+            <span className="px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full shadow-sm bg-accent/15 border border-accent/20 text-foreground capitalize">
               {event.format}
             </span>
           </div>
 
-          <h1 className="text-4xl md:text-7xl font-black text-foreground font-display leading-[1.05] tracking-tight bg-gradient-to-r from-foreground via-foreground to-foreground/80 bg-clip-text text-transparent">
+          <h1 className="text-2xl sm:text-4xl md:text-6xl font-black text-foreground font-display leading-[1.12] tracking-tight">
             {event.title}
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-4xl">
+          <p className="text-sm sm:text-base md:text-lg text-foreground/75 dark:text-muted-foreground leading-relaxed max-w-4xl">
             {event.description_small}
           </p>
         </motion.div>
 
         {/* 2-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start mt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 md:gap-12 items-start mt-6 sm:mt-8">
 
           {/* Left Column: Image & Description */}
-          <div className="lg:col-span-8 space-y-8">
+          <div className="lg:col-span-8 space-y-6 sm:space-y-8 min-w-0">
 
             {/* Hero Image Section */}
             <motion.div
               variants={itemVariants}
-              className="relative rounded-3xl overflow-hidden border border-border/50 bg-muted/30 aspect-[16/9] editorial-shadow group"
+              className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-border/60 bg-muted/30 aspect-[16/9] editorial-shadow group"
             >
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent z-10 opacity-70 group-hover:opacity-40 transition-opacity duration-500" />
               {event.image ? (
@@ -606,11 +606,13 @@ export default function DetailEvent() {
                       : `/${event.image}`
                   }
                   alt={event.title}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-primary/30">
-                  <Calendar className="w-24 h-24 text-primary/30" />
+                  <Calendar className="w-20 h-20 sm:w-24 sm:h-24 text-primary/30" />
                 </div>
               )}
             </motion.div>
@@ -618,9 +620,9 @@ export default function DetailEvent() {
             {/* Description Section */}
             <motion.div
               variants={itemVariants}
-              className="rounded-3xl border border-border/50 bg-card/60 backdrop-blur-md p-8 md:p-12 editorial-shadow"
+              className="rounded-2xl sm:rounded-3xl border border-border/60 bg-card p-5 sm:p-8 md:p-10 editorial-shadow overflow-hidden"
             >
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 font-display">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-5 sm:mb-8 font-display">
                 Tentang Event
               </h2>
               <MarkdownRenderer content={event.description} />
@@ -628,62 +630,62 @@ export default function DetailEvent() {
           </div>
 
           {/* Right Column: Sticky Sidebar containing Details & RSVP */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
+          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-6 min-w-0">
 
             {/* Consolidated Event Details Card */}
             <motion.div
               variants={itemVariants}
-              className="rounded-3xl border border-border/50 bg-card/65 backdrop-blur-md p-6 editorial-shadow space-y-6"
+              className="rounded-2xl sm:rounded-3xl border border-border/60 bg-card p-5 sm:p-6 editorial-shadow space-y-5 sm:space-y-6"
             >
-              <h3 className="font-bold text-lg text-foreground border-b border-border/40 pb-3 font-display">
+              <h3 className="font-bold text-base sm:text-lg text-foreground border-b border-border/50 pb-3 font-display">
                 Informasi Pelaksanaan
               </h3>
 
-              <div className="space-y-5">
-                <div className="flex gap-4 items-start">
-                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/10">
-                    <Calendar className="w-5 h-5" />
+              <div className="space-y-4 sm:space-y-5">
+                <div className="flex gap-3.5 items-start">
+                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/10 shrink-0">
+                    <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">Tanggal</p>
-                    <p className="font-semibold text-foreground">{event.tanggal}</p>
+                    <p className="font-semibold text-sm sm:text-base text-foreground">{event.tanggal}</p>
                   </div>
                 </div>
 
-                <div className="flex gap-4 items-start">
-                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/10">
-                    <Clock className="w-5 h-5" />
+                <div className="flex gap-3.5 items-start">
+                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/10 shrink-0">
+                    <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">Waktu</p>
-                    <p className="font-semibold text-foreground">{event.waktu}</p>
+                    <p className="font-semibold text-sm sm:text-base text-foreground">{event.waktu}</p>
                   </div>
                 </div>
 
-                <div className="flex gap-4 items-start">
-                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/10">
+                <div className="flex gap-3.5 items-start">
+                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/10 shrink-0">
                     {event.online ? (
-                      <Globe className="w-5 h-5" />
+                      <Globe className="w-4 h-4 sm:w-5 sm:h-5" />
                     ) : (
-                      <MapPin className="w-5 h-5" />
+                      <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
                     )}
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">Lokasi</p>
                     <div
-                      className="font-semibold text-foreground text-sm leading-relaxed"
+                      className="font-semibold text-foreground text-sm leading-relaxed break-words"
                       dangerouslySetInnerHTML={{ __html: event.location }}
                     />
                   </div>
                 </div>
 
-                <div className="flex gap-4 items-start">
-                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/10">
-                    <Users className="w-5 h-5" />
+                <div className="flex gap-3.5 items-start">
+                  <div className="p-2.5 rounded-xl bg-primary/10 text-primary border border-primary/10 shrink-0">
+                    <Users className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground">Format</p>
-                    <p className="font-semibold text-foreground capitalize">{event.format}</p>
+                    <p className="font-semibold text-sm sm:text-base text-foreground capitalize">{event.format}</p>
                   </div>
                 </div>
               </div>
@@ -692,7 +694,7 @@ export default function DetailEvent() {
             {/* RSVP Section (Internal RSVP) / CTA Section (External Link) */}
             <motion.div
               variants={itemVariants}
-              className="rounded-3xl border border-border/50 bg-card/65 backdrop-blur-md p-6 md:p-8 editorial-shadow space-y-6"
+              className="rounded-2xl sm:rounded-3xl border border-border/60 bg-card p-5 sm:p-6 md:p-8 editorial-shadow space-y-6"
             >
               {isRsvpActive ? (
                 <div className="space-y-6">

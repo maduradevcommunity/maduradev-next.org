@@ -122,7 +122,7 @@ export default function EventsPage({ loaderData }: Route.ComponentProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventsItemListJsonLd) }}
       />
 
-      <section className="py-24 bg-background relative overflow-hidden min-h-screen">
+      <section className="pt-20 pb-28 md:py-24 bg-background relative overflow-x-clip min-h-screen">
         {/* Dot Grid Background */}
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
           <div
@@ -135,7 +135,7 @@ export default function EventsPage({ loaderData }: Route.ComponentProps) {
           />
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10 space-y-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 space-y-8 sm:space-y-12">
           {/* Section Header (aligned with /teams) */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <motion.div
@@ -144,15 +144,15 @@ export default function EventsPage({ loaderData }: Route.ComponentProps) {
               variants={headerVariants}
               className="max-w-xl"
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary rounded-full mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary rounded-full mb-4 sm:mb-6">
                 <span className="text-[10px] font-bold uppercase tracking-widest">
                   Event Directory
                 </span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-4 font-display text-foreground">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-3 sm:mb-4 font-display text-foreground">
                 Jelajahi <span className="text-primary italic">Event & Workshop</span>
               </h1>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                 Tingkatkan keahlian coding, ikuti sesi berbagi ilmu teknologi terbaru, dan perluas jejaring kolaborasi bersama para developer di Pulau Madura.
               </p>
             </motion.div>

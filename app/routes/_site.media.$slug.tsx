@@ -7,12 +7,10 @@ import { motion } from "motion/react";
 import {
   Calendar,
   Clock,
-  Newspaper,
   ArrowLeft,
   ChevronRight,
   User,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export const meta: Route.MetaFunction = ({ data }) => {
   if (!data?.post) return [{ title: "Artikel tidak ditemukan" }];
@@ -79,7 +77,7 @@ export default function MediaDetailPage() {
   const { post, recommendations } = useLoaderData<typeof loader>();
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden pt-28 pb-16">
+    <div className="min-h-screen bg-background relative overflow-x-clip pt-24 sm:pt-28 pb-28 md:pb-20">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -130,25 +128,23 @@ export default function MediaDetailPage() {
         />
       </div>
 
-      <div className="relative z-10 container px-6 max-w-4xl mx-auto space-y-8">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
         {/* Back navigation */}
         <div className="flex items-center">
-          <Button
-            asChild
-            variant="ghost"
-            className="gap-2 -ml-4 text-muted-foreground hover:text-foreground"
+          <Link
+            to="/media"
+            className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-card hover:bg-muted border border-border/70 text-xs font-bold text-muted-foreground hover:text-foreground transition-all active:scale-[0.97]"
           >
-            <Link to="/media">
-              <ArrowLeft className="w-4 h-4" /> Kembali ke Media
-            </Link>
-          </Button>
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
+            <span>Kembali ke Media</span>
+          </Link>
         </div>
 
         {/* Article Metadata Header */}
         <div className="space-y-4">
           <div>
             <span
-              className={`px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-full border shadow-sm ${
+              className={`inline-flex items-center px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-full border shadow-sm ${
                 post.type === "kabar"
                   ? "bg-blue-500/10 border-blue-500/20 text-blue-600 dark:text-blue-400"
                   : "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400"
@@ -158,60 +154,61 @@ export default function MediaDetailPage() {
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-black font-display text-foreground leading-[1.15] tracking-tight">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black font-display text-foreground leading-[1.18] tracking-tight">
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground pt-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-sm text-muted-foreground pt-1">
             {/* Author info */}
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-muted overflow-hidden border border-border">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-muted overflow-hidden border border-border shrink-0">
                 {post.author?.avatar_url ? (
                   <img
                     src={post.author.avatar_url}
                     alt={post.author.name}
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary text-[10px] font-bold">
-                    <User className="w-4 h-4" />
+                    <User className="w-3.5 h-3.5" />
                   </div>
                 )}
               </div>
-              <span className="font-semibold text-foreground text-xs">
+              <span className="font-semibold text-foreground text-xs sm:text-sm">
                 {post.author?.name || "MaduraDev Admin"}
               </span>
             </div>
 
-            <span className="text-muted-foreground/30">•</span>
-
-            <div className="flex items-center gap-1.5 text-xs">
-              <Calendar className="w-4 h-4" />
-              <span>{post.tanggal}</span>
-            </div>
-
-            <span className="text-muted-foreground/30">•</span>
-
-            <div className="flex items-center gap-1.5 text-xs">
-              <Clock className="w-4 h-4" />
-              <span>{post.read_time}</span>
+            <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 shrink-0" />
+                <span>{post.tanggal}</span>
+              </span>
+              <span className="text-border">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 shrink-0" />
+                <span>{post.read_time}</span>
+              </span>
             </div>
           </div>
         </div>
 
         {/* Large Cover Image */}
         {post.image_url && (
-          <div className="w-full h-64 md:h-[420px] rounded-3xl overflow-hidden bg-muted border border-border/50 shadow-sm relative">
+          <div className="w-full aspect-[16/9] md:h-[420px] md:aspect-auto rounded-2xl sm:rounded-3xl overflow-hidden bg-muted border border-border/60 shadow-sm relative">
             <img
               src={post.image_url}
               alt={post.title}
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
         )}
 
         {/* Main Article Content */}
-        <article className="rounded-3xl border border-border/50 bg-card/60 backdrop-blur-md p-8 md:p-12 editorial-shadow">
+        <article className="rounded-2xl sm:rounded-3xl border border-border/60 bg-card p-5 sm:p-8 md:p-12 editorial-shadow overflow-hidden">
           <MarkdownRenderer content={post.content} />
         </article>
 
